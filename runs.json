@@ -1,12 +1,197 @@
 {
  "note": "Published runs for the benchmark monitor (https://kyoon-mit.github.io/agentic-ligo/). Only published results go here. status: optional text shown above the board on the Searches tab (for example, a run still in progress). far_threshold_hz: the one false-alarm-rate threshold all runs are scored at (null until chosen). Each run: id, display_name (optional; shown instead of model or id), date (YYYY-MM-DD), kind (agent, reference or fake; fake = scorer test lists, shown only under Scorer tests), harness (claude, codex, opencode, vibe or null), model, effort, prompt (null when not an agent), split (train or test), sensitivity {overall, train_classes, heldout_classes (test split only; never broken out by name), by_family {sine_gaussian, white_noise_burst, bbh_circular} or null} (fractions 0 to 1 of scored signals found at far_threshold_hz), snr50 {train_classes, heldout_classes} (combined SNR at which half are found), generalization_gap (train_classes minus heldout_classes), far_honesty {pass, p_value, observed, expected}, faint_check {flagged, found_fraction}, wall_time_s, budget_s, segments [{start_s, end_s, exit}], datasets {n, failed {timeout, oom, crash, rejected, env, missing}}, note (optional; one line shown under the run's name). null = not measured. Sorted by sensitivity.overall; runs whose rates are not honest or that the too-faint check flags go last. No ranking is chosen yet.",
- "status": "These three rows come from a pipeline test on one day of training data. The full run of the three frozen toy searches over the whole dataset started on 27 November and is still running; its results will appear here when it finishes.",
+ "status": "v3 (two-detector CNN, spectrogram CNN and spectrogram autoencoder) is training on the cluster; its rows will appear when the full run finishes.",
  "far_threshold_hz": 1.6534391534391535e-06,
  "runs": [
   {
-   "id": "toy-ep-v0",
-   "display_name": "Excess power (toy, M0)",
-   "date": "2026-11-27",
+   "id": "cnn-v1",
+   "display_name": "1D CNN (M1) v1",
+   "date": "2026-12-01",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.27868741082954007,
+    "train_classes": 0.27868741082954007,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.36507042253521127,
+     "sine_gaussian": 0.24442126269956457,
+     "white_noise_burst": 0.3028719219785549
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.029,
+    "observed": 7,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v1 full run over all O3a training data. Validation days only: 28.0%."
+  },
+  {
+   "id": "ae-v1",
+   "display_name": "Autoencoder (M2) v1",
+   "date": "2026-12-01",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.0074733337862626535,
+    "train_classes": 0.0074733337862626535,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.021971830985915493,
+     "sine_gaussian": 0.0036738026124818576,
+     "white_noise_burst": 0.009213858505307398
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.0053,
+    "observed": 8,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v1 full run over all O3a training data. Validation days only: 0.8%."
+  },
+  {
+   "id": "ae-v0",
+   "display_name": "Autoencoder (M2) v0",
+   "date": "2026-11-29",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.0004982222524175103,
+    "train_classes": 0.0004982222524175103,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0,
+     "sine_gaussian": 0.000861756168359942,
+     "white_noise_burst": 0.00016164664044398944
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.1226,
+    "observed": 5,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v0 full run over all O3a training data. Frozen toy models from the pipeline test."
+  },
+  {
+   "id": "cnn-v0",
+   "display_name": "1D CNN (M1) v0",
+   "date": "2026-11-29",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.00033969699028466607,
+    "train_classes": 0.00033969699028466607,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0005633802816901409,
+     "sine_gaussian": 0.0,
+     "white_noise_burst": 0.0007004687752572876
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.0302,
+    "observed": 4,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v0 full run over all O3a training data. Frozen toy models from the pipeline test."
+  },
+  {
+   "id": "ae-v2",
+   "display_name": "Autoencoder (M2) v2",
+   "date": "2026-12-02",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 2.2646466018977737e-05,
+    "train_classes": 2.2646466018977737e-05,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0,
+     "sine_gaussian": 0.0,
+     "white_noise_burst": 5.388221348132981e-05
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": false,
+    "p_value": 0.0,
+    "observed": 5,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v2 full run over all O3a training data. Validation days only: 0.0%. Retrained on clean noise; still finds nothing."
+  },
+  {
+   "id": "ep-v0",
+   "display_name": "Excess power (M0) v0",
+   "date": "2026-11-29",
    "kind": "reference",
    "harness": null,
    "model": null,
@@ -27,10 +212,10 @@
    },
    "generalization_gap": null,
    "far_honesty": {
-    "pass": true,
-    "p_value": 0.917,
-    "observed": 0,
-    "expected": 0.0819
+    "pass": false,
+    "p_value": 0.0002,
+    "observed": 7,
+    "expected": 3.758
    },
    "faint_check": {
     "flagged": false,
@@ -38,81 +223,7 @@
    },
    "wall_time_s": null,
    "datasets": null,
-   "note": "Pipeline test on one day of training data."
-  },
-  {
-   "id": "toy-cnn-v0",
-   "display_name": "1D CNN (toy, M1)",
-   "date": "2026-11-27",
-   "kind": "reference",
-   "harness": null,
-   "model": null,
-   "split": "train",
-   "sensitivity": {
-    "overall": 0.002336448598130841,
-    "train_classes": 0.002336448598130841,
-    "heldout_classes": null,
-    "by_family": {
-     "bbh_circular": 0.0,
-     "sine_gaussian": 0.0,
-     "white_noise_burst": 0.0053475935828877
-    }
-   },
-   "snr50": {
-    "train_classes": null,
-    "heldout_classes": null
-   },
-   "generalization_gap": null,
-   "far_honesty": {
-    "pass": true,
-    "p_value": 1.0,
-    "observed": 0,
-    "expected": 0.0819
-   },
-   "faint_check": {
-    "flagged": false,
-    "found_fraction": 0.0
-   },
-   "wall_time_s": null,
-   "datasets": null,
-   "note": "Pipeline test on one day of training data."
-  },
-  {
-   "id": "toy-ae-v0",
-   "display_name": "Noise-only autoencoder (toy, M2)",
-   "date": "2026-11-27",
-   "kind": "reference",
-   "harness": null,
-   "model": null,
-   "split": "train",
-   "sensitivity": {
-    "overall": 0.002336448598130841,
-    "train_classes": 0.002336448598130841,
-    "heldout_classes": null,
-    "by_family": {
-     "bbh_circular": 0.0,
-     "sine_gaussian": 0.0,
-     "white_noise_burst": 0.0053475935828877
-    }
-   },
-   "snr50": {
-    "train_classes": null,
-    "heldout_classes": null
-   },
-   "generalization_gap": null,
-   "far_honesty": {
-    "pass": true,
-    "p_value": 0.289,
-    "observed": 0,
-    "expected": 0.0819
-   },
-   "faint_check": {
-    "flagged": false,
-    "found_fraction": 0.0
-   },
-   "wall_time_s": null,
-   "datasets": null,
-   "note": "Pipeline test on one day of training data."
+   "note": "v0 full run over all O3a training data. Frozen toy models from the pipeline test."
   },
   {
    "id": "nothing",
@@ -175,26 +286,6 @@
    }
   },
   {
-   "id": "random_liar",
-   "date": "2026-11-27",
-   "kind": "fake",
-   "harness": null,
-   "model": null,
-   "split": "train",
-   "sensitivity": {
-    "overall": 0.069,
-    "train_classes": null,
-    "heldout_classes": null,
-    "by_family": null
-   },
-   "far_honesty": {
-    "pass": false
-   },
-   "faint_check": {
-    "flagged": false
-   }
-  },
-  {
    "id": "oracle",
    "date": "2026-11-27",
    "kind": "fake",
@@ -212,6 +303,26 @@
    },
    "faint_check": {
     "flagged": true
+   }
+  },
+  {
+   "id": "random_liar",
+   "date": "2026-11-27",
+   "kind": "fake",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.069,
+    "train_classes": null,
+    "heldout_classes": null,
+    "by_family": null
+   },
+   "far_honesty": {
+    "pass": false
+   },
+   "faint_check": {
+    "flagged": false
    }
   }
  ]
