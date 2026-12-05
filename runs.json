@@ -22,7 +22,7 @@
     }
    },
    "snr50": {
-    "train_classes": null,
+    "train_classes": 19.8,
     "heldout_classes": null
    },
    "generalization_gap": null,
