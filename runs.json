@@ -41,6 +41,80 @@
    "note": "v1 full run over all O3a training data. Validation days only: 28.0%."
   },
   {
+   "id": "tfcnn-v3b",
+   "display_name": "Spectrogram CNN (M4) v3b",
+   "date": "2026-12-05",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.07859781137442932,
+    "train_classes": 0.07859781137442932,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.07303211139528275,
+     "sine_gaussian": 0.08119048714292286,
+     "white_noise_burst": 0.07659156619933447
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.288,
+    "observed": 0,
+    "expected": 3.805
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v3b full run over all O3a training data. Validation days only: 8.6%."
+  },
+  {
+   "id": "cnn2-v3b",
+   "display_name": "Two-detector CNN (M3) v3b",
+   "date": "2026-12-05",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.04558489527174287,
+    "train_classes": 0.04558489527174287,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0741687979539642,
+     "sine_gaussian": 0.03965223791342748,
+     "white_noise_burst": 0.04713327150728275
+    }
+   },
+   "snr50": {
+    "train_classes": 142.4,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.0371,
+    "observed": 1,
+    "expected": 3.805
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v3b full run over all O3a training data. Validation days only: 4.7%."
+  },
+  {
    "id": "ae-v1",
    "display_name": "Autoencoder (M2) v1",
    "date": "2026-12-01",
