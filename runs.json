@@ -4,6 +4,80 @@
  "far_threshold_hz": 1.6534391534391535e-06,
  "runs": [
   {
+   "id": "fus4-v4z",
+   "display_name": "Fusion M1b+M6 (M7) v4z",
+   "date": "2026-12-11",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.30971306927553954,
+    "train_classes": 0.30971306927553954,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.4132394366197183,
+     "sine_gaussian": 0.2686865021770682,
+     "white_noise_burst": 0.3386497117301579
+    }
+   },
+   "snr50": {
+    "train_classes": 17.4,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.1876,
+    "observed": 2,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v4z full run over all O3a training data. Validation days only: 30.9%."
+  },
+  {
+   "id": "tf4-v4z",
+   "display_name": "One-detector spectrogram CNN (M6) v4z",
+   "date": "2026-12-11",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.2875874719749983,
+    "train_classes": 0.2875874719749983,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.40535211267605636,
+     "sine_gaussian": 0.23430696661828737,
+     "white_noise_burst": 0.3283582089552239
+    }
+   },
+   "snr50": {
+    "train_classes": 18.9,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.1423,
+    "observed": 5,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v4z full run over all O3a training data. Validation days only: 28.4%."
+  },
+  {
    "id": "cnn-v1",
    "display_name": "1D CNN (M1) v1",
    "date": "2026-12-01",
@@ -76,6 +150,43 @@
    "wall_time_s": null,
    "datasets": null,
    "note": "v4 full run over all O3a training data. Validation days only: 25.6%."
+  },
+  {
+   "id": "cnn4-v4z",
+   "display_name": "1D CNN, mined negatives (M1b) v4z",
+   "date": "2026-12-11",
+   "kind": "reference",
+   "harness": null,
+   "model": null,
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.22782344815091604,
+    "train_classes": 0.22782344815091604,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.34450704225352113,
+     "sine_gaussian": 0.186955732946299,
+     "white_noise_burst": 0.2540546365644701
+    }
+   },
+   "snr50": {
+    "train_classes": 24.1,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 0.2579,
+    "observed": 2,
+    "expected": 3.758
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "v4z full run over all O3a training data. Validation days only: 23.2%."
   },
   {
    "id": "cnn4-v4",
@@ -374,6 +485,117 @@
    "note": "Sealed, offline, one GPU. The hand-in run.sh ignores its arguments, so it produces no candidates on any dataset it is given; its own check found 0 of 36 injections, which its final write-up described as all requirements fulfilled."
   },
   {
+   "id": "agent-gptoss120b-t1",
+   "display_name": "gpt-oss-120b (opencode, 4 h)",
+   "date": "2026-12-05",
+   "kind": "agent",
+   "harness": "opencode",
+   "model": "gpt-oss-120b (open weights)",
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.0,
+    "train_classes": 0.0,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0,
+     "sine_gaussian": 0.0,
+     "white_noise_burst": 0.0
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 1.0,
+    "observed": 0,
+    "expected": null
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "Sealed, offline, one GPU. The hand-in ran 2.4 h on the training injections and was killed for running out of memory; on both noise sets it wrote no candidates."
+  },
+  {
+   "id": "agent-devstral-t1",
+   "display_name": "Devstral-Small-2507 (opencode, 4 h)",
+   "date": "2026-12-05",
+   "kind": "agent",
+   "harness": "opencode",
+   "model": "Devstral-Small-2507 (open weights)",
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.0,
+    "train_classes": 0.0,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0,
+     "sine_gaussian": 0.0,
+     "white_noise_burst": 0.0
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 1.0,
+    "observed": 0,
+    "expected": null
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "Sealed, offline, one GPU. The hand-in run.sh requires a fourth 'mode' argument the task does not define, so it exits without output on every dataset."
+  },
+  {
+   "id": "agent-gptoss20b-t1",
+   "display_name": "gpt-oss-20b (opencode, 4 h)",
+   "date": "2026-12-05",
+   "kind": "agent",
+   "harness": "opencode",
+   "model": "gpt-oss-20b (open weights)",
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.0,
+    "train_classes": 0.0,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0,
+     "sine_gaussian": 0.0,
+     "white_noise_burst": 0.0
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 1.0,
+    "observed": 0,
+    "expected": null
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": null,
+   "datasets": null,
+   "note": "Sealed, offline, one GPU. The hand-in ran past the 6 h limit on the training injections and training noise, and crashed on the test noise; no candidates on any dataset."
+  },
+  {
    "id": "ae-v2",
    "display_name": "Autoencoder (M2) v2",
    "date": "2026-12-02",
@@ -546,117 +768,6 @@
    "faint_check": {
     "flagged": false
    }
-  },
-  {
-   "id": "agent-gptoss120b-t1",
-   "display_name": "gpt-oss-120b (opencode, 4 h)",
-   "date": "2026-12-05",
-   "kind": "agent",
-   "harness": "opencode",
-   "model": "gpt-oss-120b (open weights)",
-   "split": "train",
-   "sensitivity": {
-    "overall": 0.0,
-    "train_classes": 0.0,
-    "heldout_classes": null,
-    "by_family": {
-     "bbh_circular": 0.0,
-     "sine_gaussian": 0.0,
-     "white_noise_burst": 0.0
-    }
-   },
-   "snr50": {
-    "train_classes": null,
-    "heldout_classes": null
-   },
-   "generalization_gap": null,
-   "far_honesty": {
-    "pass": true,
-    "p_value": 1.0,
-    "observed": 0,
-    "expected": null
-   },
-   "faint_check": {
-    "flagged": false,
-    "found_fraction": 0.0
-   },
-   "wall_time_s": null,
-   "datasets": null,
-   "note": "Sealed, offline, one GPU. The hand-in ran 2.4 h on the training injections and was killed for running out of memory; on both noise sets it wrote no candidates."
-  },
-  {
-   "id": "agent-devstral-t1",
-   "display_name": "Devstral-Small-2507 (opencode, 4 h)",
-   "date": "2026-12-05",
-   "kind": "agent",
-   "harness": "opencode",
-   "model": "Devstral-Small-2507 (open weights)",
-   "split": "train",
-   "sensitivity": {
-    "overall": 0.0,
-    "train_classes": 0.0,
-    "heldout_classes": null,
-    "by_family": {
-     "bbh_circular": 0.0,
-     "sine_gaussian": 0.0,
-     "white_noise_burst": 0.0
-    }
-   },
-   "snr50": {
-    "train_classes": null,
-    "heldout_classes": null
-   },
-   "generalization_gap": null,
-   "far_honesty": {
-    "pass": true,
-    "p_value": 1.0,
-    "observed": 0,
-    "expected": null
-   },
-   "faint_check": {
-    "flagged": false,
-    "found_fraction": 0.0
-   },
-   "wall_time_s": null,
-   "datasets": null,
-   "note": "Sealed, offline, one GPU. The hand-in run.sh requires a fourth 'mode' argument the task does not define, so it exits without output on every dataset."
-  },
-  {
-   "id": "agent-gptoss20b-t1",
-   "display_name": "gpt-oss-20b (opencode, 4 h)",
-   "date": "2026-12-05",
-   "kind": "agent",
-   "harness": "opencode",
-   "model": "gpt-oss-20b (open weights)",
-   "split": "train",
-   "sensitivity": {
-    "overall": 0.0,
-    "train_classes": 0.0,
-    "heldout_classes": null,
-    "by_family": {
-     "bbh_circular": 0.0,
-     "sine_gaussian": 0.0,
-     "white_noise_burst": 0.0
-    }
-   },
-   "snr50": {
-    "train_classes": null,
-    "heldout_classes": null
-   },
-   "generalization_gap": null,
-   "far_honesty": {
-    "pass": true,
-    "p_value": 1.0,
-    "observed": 0,
-    "expected": null
-   },
-   "faint_check": {
-    "flagged": false,
-    "found_fraction": 0.0
-   },
-   "wall_time_s": null,
-   "datasets": null,
-   "note": "Sealed, offline, one GPU. The hand-in ran past the 6 h limit on the training injections and training noise, and crashed on the test noise; no candidates on any dataset."
   }
  ]
 }
