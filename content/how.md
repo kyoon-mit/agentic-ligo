@@ -7,5 +7,5 @@
   - whether its false-alarm rates are honest;
   - how well it finds signal classes it never saw in training;
   - whether it found signals that no real search could see.
-- The design follows the group's high energy physics benchmark, [HEP-Ex-Bench](https://github.com/hep-ex-bench/hep-ex-bench), and runs in the same harness.
-- **Status:** a first scorer runs on the training data. The task is not yet in the benchmark, and no agent has been run on it.
+- The design follows the group's high energy physics benchmark, HEP-Ex-Bench ([paper](https://arxiv.org/abs/2611.28194), [code](https://github.com/hep-ex-bench/hep-ex-bench)): an agent works on a public world, and its frozen analysis is scored on sealed worlds against a reference.
+- **Status (14 December 2026):** the scorer runs on the training data and reports the fraction of signals found, with 68% bands, the SNR at which half are found, and a score relative to a reference search. Five open-weight agent sessions have been evaluated with an interim harness (see Agents); none has yet handed in a search that ran correctly on the sealed data. The task is not yet in the HEP-Ex-Bench harness.
