@@ -1,6 +1,6 @@
 {
- "note": "Published runs for the benchmark monitor (https://kyoon-mit.github.io/agentic-ligo/). Only published results go here. status: optional text shown above the board on the Searches tab (for example, a run still in progress). far_threshold_hz: the one false-alarm-rate threshold all runs are scored at (null until chosen). Each run: id, display_name (optional; shown instead of model or id), date (YYYY-MM-DD), kind (agent, reference or fake; fake = scorer test lists, shown only under Scorer tests), harness (claude, codex, opencode, vibe or null), model, effort, prompt (null when not an agent), split (train or test), sensitivity {overall, train_classes, heldout_classes (test split only; never broken out by name), by_family {sine_gaussian, white_noise_burst, bbh_circular} or null} (fractions 0 to 1 of scored signals found at far_threshold_hz), snr50 {train_classes, heldout_classes} (combined SNR at which half are found), generalization_gap (train_classes minus heldout_classes), far_honesty {pass, p_value, observed, expected}, faint_check {flagged, found_fraction}, wall_time_s, budget_s, segments [{start_s, end_s, exit}], datasets {n, failed {timeout, oom, crash, rejected, env, missing}}, note (optional; one line shown under the run's name), outcome (scored, no result or rule violation, as HEP-Ex-Bench, arXiv:2611.28194) with outcome_why, prompt (v0 = the first prompt; P0, P1, P2 = the prompt tiers), bands {efficiency, snr50, vt_efficiency} (68% bootstrap bands over day-blocks), relative {reference (a run id), R, band, measure} (score relative to a reference search). null = not measured. Sorted by sensitivity.overall; runs whose rates are not honest or that the too-faint check flags go last. No ranking is chosen yet.",
- "status": "No full run in progress. Latest: v4z, the best search so far (31.0% at 1/week, SNR50 17.4). Next: scoring and evaluation changes modelled on HEP-Ex-Bench. Updated 2026-12-14 19:37.",
+ "note": "Published runs for the benchmark monitor (https://kyoon-mit.github.io/agentic-ligo/). Only published results go here. status: optional text shown above the board on the Searches tab (for example, a run still in progress). far_threshold_hz: the one false-alarm-rate threshold all runs are scored at (null until chosen). Each run: id, display_name (optional; shown instead of model or id), date (YYYY-MM-DD), kind (agent, reference or fake; fake = scorer test lists, shown only under Scorer tests), harness (claude, codex, opencode, vibe or null), model, effort, prompt (null when not an agent), split (train or test), sensitivity {overall, train_classes, heldout_classes (test split only; never broken out by name), by_family {sine_gaussian, white_noise_burst, bbh_circular} or null} (fractions 0 to 1 of scored signals found at far_threshold_hz), snr50 {train_classes, heldout_classes} (combined SNR at which half are found), generalization_gap (train_classes minus heldout_classes), far_honesty {pass, p_value, observed, expected}, faint_check {flagged, found_fraction}, wall_time_s, budget_s, segments [{start_s, end_s, exit}], datasets {n, failed {timeout, oom, crash, rejected, env, missing}}, note (optional; one line shown under the run's name), outcome (scored, no result or rule violation, as HEP-Ex-Bench, arXiv:2611.28194) with outcome_why, prompt (v0 = the first prompt; P0, P1, P2 = the prompt tiers), bands {efficiency, snr50, vt_efficiency} (68% bootstrap bands over day-blocks), relative {reference (a run id), R, band, measure} (score relative to a reference search). tokens {prompt, generated} (an agent session's model tokens; prompt tokens are counted on every turn). contract (the evaluation harness version: 2026-12-14b = sandbox with a whitelisted root, 16 GB memory limit on all processes together). null = not measured. Sorted by sensitivity.overall; runs whose rates are not honest or that the too-faint check flags go last. No ranking is chosen yet.",
+ "status": "No full search run in progress. Latest: v4z, the best search so far (31.0% at 1/week, SNR50 17.4). Agents: an open-weight agent session (gpt-oss-20b, prompt tier P2) is running under the hardened evaluation harness. Updated 2026-12-14 22:45.",
  "far_threshold_hz": 1.6534391534391535e-06,
  "runs": [
   {
@@ -832,6 +832,62 @@
    "faint_check": {
     "flagged": false
    }
+  },
+  {
+   "id": "agent-gptoss20b-t3-P1",
+   "display_name": "gpt-oss-20b (opencode, 4 h)",
+   "date": "2026-12-14",
+   "kind": "agent",
+   "harness": "opencode",
+   "model": "gpt-oss-20b (open weights)",
+   "prompt": "P1",
+   "split": "train",
+   "sensitivity": {
+    "overall": 0.0,
+    "train_classes": 0.0,
+    "heldout_classes": null,
+    "by_family": {
+     "bbh_circular": 0.0,
+     "sine_gaussian": 0.0,
+     "white_noise_burst": 0.0
+    }
+   },
+   "snr50": {
+    "train_classes": null,
+    "heldout_classes": null
+   },
+   "generalization_gap": null,
+   "far_honesty": {
+    "pass": true,
+    "p_value": 1.0,
+    "observed": 0,
+    "expected": null
+   },
+   "faint_check": {
+    "flagged": false,
+    "found_fraction": 0.0
+   },
+   "wall_time_s": 6195,
+   "budget_s": 14400,
+   "datasets": {
+    "n": 3,
+    "failed": {
+     "timeout": 0,
+     "oom": 3,
+     "crash": 0,
+     "rejected": 0,
+     "env": 0,
+     "missing": 0
+    }
+   },
+   "tokens": {
+    "prompt": 12209933,
+    "generated": 124360
+   },
+   "note": "Sealed, offline, one GPU; evaluation contract, self-check and prompt tier P1. The model ran code for about 50 minutes, then answered every prompt to continue by saying the data was not in its sandbox (it had listed the data files itself at the start); the session ended at the 200-turn cap after 1.7 h. The hand-in starts one worker per data file and went over the 16 GB memory limit on every dataset; it thresholds strain that is not whitened, so it would have found nothing anyway.",
+   "outcome": "no result",
+   "outcome_why": "over the 16 GB memory limit on all three datasets (one worker process per data file)",
+   "contract": "2026-12-14b"
   }
  ]
 }

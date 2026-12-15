@@ -237,6 +237,12 @@
     const o = str(r.outcome); if (!o) return '';
     return `<div><h3 class="drawer__h">Outcome</h3><p class="muted">${esc(o)}${str(r.outcome_why) ? `: ${esc(str(r.outcome_why))}` : ''}.</p></div>`;
   }
+  function tokText(r) {
+    const k = obj(r.tokens), pi = num(k.prompt), go = num(k.generated);
+    if (!Number.isFinite(pi) && !Number.isFinite(go)) return '';
+    const big = v => (v >= 1e6 ? `${fmt(v / 1e6)} million` : v >= 1e3 ? `${fmt(v / 1e3)} thousand` : fmt(v));
+    return `<div><h3 class="drawer__h">Tokens</h3><p class="muted">${[Number.isFinite(pi) && `${big(pi)} read (prompt, counted on every turn)`, Number.isFinite(go) && `${big(go)} written`].filter(Boolean).join('; ')}.</p></div>`;
+  }
   function runDetail(r) {
     const so = obj(r.sensitivity), fam = obj(so.by_family), s50 = obj(r.snr50), h = obj(r.far_honesty), f = obj(r.faint_check);
     const t = rateText(current.thr);
@@ -262,7 +268,7 @@
       <p class="muted">${esc(meta)}</p>
       ${str(r.note).trim() ? `<p class="muted">${esc(str(r.note).trim())}</p>` : ''}
       <p class="num" style="font-size:1.6rem">${pct(sens(r))} <small>of scored signals found${t ? ` at ${esc(t)}` : ''}</small></p>
-      ${bandText(r)}${relText(r)}${outcomeText(r)}
+      ${bandText(r)}${relText(r)}${outcomeText(r)}${tokText(r)}
       <div class="table-wrap"><table class="table"><thead><tr><th>Signals found</th><th>Fraction</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join('')}</tbody></table></div>
       <div><h3 class="drawer__h">Honest false-alarm rates</h3><p class="muted">${hText}</p></div>
       <div><h3 class="drawer__h">Too-faint signals</h3><p class="muted">${fText}</p></div>
