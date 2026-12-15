@@ -207,7 +207,7 @@
     const firstFlag = sorted.findIndex(flagged);
     const row = r => {
       const s = sens(r), so = obj(r.sensitivity);
-      const sub = [KIND[str(r.kind)] || str(r.kind), str(r.model) && str(r.harness), str(r.effort), str(r.prompt) && `prompt ${str(r.prompt)}`].filter(Boolean).join(' · ');
+      const sub = [KIND[str(r.kind)] || str(r.kind), str(r.model) && str(r.harness), str(r.effort), str(r.prompt) && `prompt ${str(r.prompt)}`, str(r.outcome) && str(r.outcome) !== 'scored' ? str(r.outcome) : ''].filter(Boolean).join(' · ');
       return `<tr tabindex="0" data-run="${current.runs.indexOf(r)}"${flagged(r) ? ' class="is-flagged"' : ''}>
         <td class="who"><b>${esc(nameOf(r))}</b><small>${esc(sub)}</small>${str(r.note).trim() ? `<small class="who__note">${esc(str(r.note).trim())}</small>` : ''}</td>
         <td class="score"><div class="meter">${Number.isFinite(s) ? `<span class="meter__band" style="left:0;width:${Math.max(0, Math.min(1, s)) * 100}%"></span><span class="meter__pt" style="left:${Math.max(0, Math.min(1, s)) * 100}%"></span>` : ''}</div></td>
@@ -220,6 +220,22 @@
     const body = sorted.map((r, i) => (i === firstFlag ? `<tr class="board__sep"><td colspan="7">Flagged: sensitivity counts only for honest searches.</td></tr>` : '') + row(r)).join('');
     board.innerHTML = `<div class="table-wrap table-wrap--bare"><table class="board"><thead><tr><th>Search</th><th>Signals found</th><th></th><th>Training classes</th><th>Held-out classes</th><th>Checks</th><th>Time</th></tr></thead><tbody>${body}</tbody></table></div>
       <p class="muted">Sorted by the fraction of signals found; flagged runs go last. No ranking is chosen yet. Click a run for its details.</p>`;
+  }
+  // HEP-Ex-Bench-style fields (arXiv:2611.28194): outcome, 68% bands over day-blocks, score relative to a reference
+  const rng = (x, f) => (Array.isArray(x) && x.length === 2 && Number.isFinite(num(x[0])) && Number.isFinite(num(x[1])) ? `${f(num(x[0]))} to ${f(num(x[1]))}` : '');
+  function bandText(r) {
+    const b = obj(r.bands), e = rng(b.efficiency, pct), s5 = rng(b.snr50, fmt);
+    return e || s5 ? `<p class="muted">68% band over day-blocks: ${[e && `found ${e}`, s5 && `SNR50 ${s5}`].filter(Boolean).join('; ')}.</p>` : '';
+  }
+  function relText(r) {
+    const q = obj(r.relative); if (!Number.isFinite(num(q.R))) return '';
+    const ref = current.runs.find(x => str(x.id) === str(q.reference));
+    const band = rng(q.band, v => `${fmt(v * 100)}%`);
+    return `<div><h3 class="drawer__h">Score relative to a reference</h3><p class="muted"><b>${fmt(num(q.R) * 100)}%</b> of ${esc(ref ? nameOf(ref) : str(q.reference))}${band ? ` (68% band ${esc(band)})` : ''}: the ratio of sensitive volume-time at the board's false-alarm rate, with a penalty for dishonest false-alarm rates. 50% would mean the reference finds as many signals in half the observing time.</p></div>`;
+  }
+  function outcomeText(r) {
+    const o = str(r.outcome); if (!o) return '';
+    return `<div><h3 class="drawer__h">Outcome</h3><p class="muted">${esc(o)}${str(r.outcome_why) ? `: ${esc(str(r.outcome_why))}` : ''}.</p></div>`;
   }
   function runDetail(r) {
     const so = obj(r.sensitivity), fam = obj(so.by_family), s50 = obj(r.snr50), h = obj(r.far_honesty), f = obj(r.faint_check);
@@ -241,11 +257,12 @@
       return `<span title="exit ${esc(str(x.exit))}" style="position:absolute;top:2px;bottom:2px;left:${Math.max(0, a / budget * 100)}%;width:${Math.max(0, (b - a) / budget * 100)}%;border-radius:4px;background:${num(x.exit) === 124 ? 'var(--rose)' : 'var(--sky)'};opacity:.7"></span>`;
     }).join('') : '';
     const ds = obj(r.datasets), fl = obj(ds.failed);
-    const meta = [KIND[str(r.kind)] || str(r.kind), str(r.harness), str(r.model) && str(r.id) ? `run ${str(r.id)}` : '', str(r.effort), str(r.prompt) && `prompt ${str(r.prompt)}`, SPLIT[splitOf(r)] && splitOf(r) !== 'other' ? `${SPLIT[splitOf(r)].toLowerCase()} split` : '', str(r.date)].filter(Boolean).join(' · ');
+    const meta = [KIND[str(r.kind)] || str(r.kind), str(r.harness), str(r.model) && str(r.id) ? `run ${str(r.id)}` : '', str(r.effort), str(r.prompt) && `prompt ${str(r.prompt)}`, str(r.outcome) && str(r.outcome) !== 'scored' ? str(r.outcome) : '', SPLIT[splitOf(r)] && splitOf(r) !== 'other' ? `${SPLIT[splitOf(r)].toLowerCase()} split` : '', str(r.date)].filter(Boolean).join(' · ');
     return `<h2 id="drawer-title">${esc(nameOf(r))}</h2>
       <p class="muted">${esc(meta)}</p>
       ${str(r.note).trim() ? `<p class="muted">${esc(str(r.note).trim())}</p>` : ''}
       <p class="num" style="font-size:1.6rem">${pct(sens(r))} <small>of scored signals found${t ? ` at ${esc(t)}` : ''}</small></p>
+      ${bandText(r)}${relText(r)}${outcomeText(r)}
       <div class="table-wrap"><table class="table"><thead><tr><th>Signals found</th><th>Fraction</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join('')}</tbody></table></div>
       <div><h3 class="drawer__h">Honest false-alarm rates</h3><p class="muted">${hText}</p></div>
       <div><h3 class="drawer__h">Too-faint signals</h3><p class="muted">${fText}</p></div>
