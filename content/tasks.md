@@ -16,6 +16,16 @@
   - the search runs with no network. O3 strain is public, so subtracting it from the data would reveal every injection.
 - **Hosting:** the data is not on Hugging Face, and where the benchmark will host it is not decided yet.
 
+## New datasets (31 December 2026)
+
+A second group of datasets was built for the question of whether an agent's false-alarm claims are right. They sit next to the sets above; no search has been run on them yet.
+
+- **Strain:** the public O3 release at 16,384 Hz for Hanford and Livingston. The times to analyse come from the public data-quality flags.
+- **Bursts:** the waveforms for which the [O3 all-sky search](https://arxiv.org/abs/2107.03701) quotes its sensitivity (Gaussian pulses, sine-Gaussians and white-noise bursts), with amplitudes spread evenly in log. There are 78,574 signals in the development set (O3a) and 78,460 in the sealed set (O3b).
+- **Binary black holes:** the population of the LIGO-Virgo-KAGRA O3 sensitivity injections above five solar masses, with the IMRPhenomXPHM waveform model. There are 65,565 development and 65,495 sealed signals.
+- **Noise sets:** 52 and 36 days with both detectors and no added signals, for measuring false-alarm rates by time slides.
+- How they were built and checked: [update of 31 December](https://kyoon-mit.github.io/projects/agentic-ligo/updates/2026-12-31-datasets-v1/).
+
 ## Reference searches
 
 - Simple, honest searches will set the bar for the agents.
